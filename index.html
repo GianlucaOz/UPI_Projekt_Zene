@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kviz by Žene</title>
+    <link rel="stylesheet" href="css/stil.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Kviz by Žene</h1>
+    </header>
+
+    <div class="raspored">
+
+        <aside class="lijevi-meni">
+
+            <nav>
+                <button data-target="pretraga">Kvizovi</button>
+                <button data-target="izrada">Izrada kviza</button>
+            </nav>
+
+        </aside>
+
+        <main>
+
+            <section id="pretraga" class="komponenta">
+
+                <div class="trazilica">
+                    <input type="search" 
+                           id="trazilica"
+                           placeholder="Pretraži kviz..."
+                           aria-label="Pretraži kviz">
+                </div>
+
+                <div class="filteri">
+
+                    <select id="fakultet">
+                        <option value="">Svi fakulteti</option>
+                    </select>
+
+                    <select id="predmet">
+                        <option value="">Svi predmeti</option>
+                    </select>
+
+                    <select id="lekcija">
+                        <option value="">Sve lekcije</option>
+                    </select>
+
+                </div>
+
+                <div class="popularni-kvizovi">
+
+                    <h2>Hot kvizovi</h2>
+
+                    <div id="hot-kvizovi"></div>
+
+                </div>
+
+                <div class="svi-kvizovi">
+
+                    <h2>Svi kvizovi</h2>
+
+                    <div id="popis-kvizova"></div>
+
+                </div>
+
+            </section>
+
+            <section id="izrada" class="komponenta" hidden>
+
+                <h2>Izrada kviza</h2>
+
+            </section>
+
+            <section id="rjesavanje" class="komponenta" hidden>
+
+                <h2>Rješavanje kviza</h2>
+
+            </section>
+
+            <section id="rezultati" class="komponenta" hidden>
+
+                <h2>Rezultati kviza</h2>
+
+            </section>
+
+            <section id="napredak" class="komponenta" hidden>
+
+                <h2>Moj napredak</h2>
+
+            </section>
+
+            <section id="dvoboj" class="komponenta" hidden>
+
+                <h2>Dvoboji znanja</h2>
+
+            </section>
+
+            <section id="profil" class="komponenta" hidden>
+
+                <h2>Moj profil</h2>
+
+            </section>
+
+        </main>
+
+        <aside class="desni-meni">
+
+            <div class="ljestvica-kartica">
+
+                <h2>Ljestvica</h2>
+
+                <ol id="ljestvica"></ol>
+
+            </div>
+
+            <!-- Napredak korisnika -->
+            <div class="napredak-kartica">
+
+                <h2>Napredak</h2>
+
+                <div id="graf-napretka"></div>
+
+                <p>
+                    Prosječna uspješnost:
+                    <span id="uspjesnost">--</span>
+                </p>
+
+                <p>
+                    Riješeni kvizovi:
+                    <span id="broj-rijesenih">--</span>
+                </p>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+    <script src="js/pretraga.js"></script>
+    <script src="js/izradakviza.js"></script>
+    <script src="js/kviz.js"></script>
+    <script src="js/ljestvica.js"></script>
+    <script src="js/napredak.js"></script>
+    <script src="js/dvoboj.js"></script>
+
+</body>
+
+</html>
