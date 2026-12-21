@@ -1,0 +1,162 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+
+:root {
+    --plava: #1d3fd1;
+    --plava-tamna: #0a1f8f;
+    --bijela: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+    background: #d9c9a8 url("pozadina.jpg") center / cover no-repeat fixed;
+}
+
+.prijava {
+    width: 100%;
+    max-width: 400px;
+    padding: 44px 36px 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 24px;
+    box-shadow:
+        0 8px 32px rgba(10, 31, 143, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+
+    animation: pojavi 0.6s ease both;
+}
+
+@keyframes pojavi {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.prijava h1 {
+    color: var(--bijela);
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 14px;
+    text-shadow: 0 2px 10px rgba(10, 31, 143, 0.5);
+}
+
+.prijava h1::after {
+    content: "";
+    display: block;
+    width: 48px;
+    height: 4px;
+    margin: 10px auto 0;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.85);
+}
+
+.prijava input {
+    width: 100%;
+    padding: 14px 18px;
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--bijela);
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 12px;
+    outline: none;
+    transition: border-color 0.25s, background 0.25s, box-shadow 0.25s;
+}
+
+.prijava input::placeholder {
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.prijava input:hover {
+    background: rgba(255, 255, 255, 0.24);
+}
+
+.prijava input:focus {
+    background: rgba(255, 255, 255, 0.28);
+    border-color: var(--bijela);
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.2);
+}
+
+/* Sprječava žutu/bijelu pozadinu kod automatskog popunjavanja preglednika */
+.prijava input:-webkit-autofill {
+    -webkit-text-fill-color: var(--bijela);
+    transition: background-color 9999s ease-in-out 0s;
+}
+
+.prijava button {
+    width: 100%;
+    margin-top: 6px;
+    padding: 14px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    color: var(--bijela);
+    background: linear-gradient(135deg, var(--plava) 0%, var(--plava-tamna) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(10, 31, 143, 0.45);
+    transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+}
+
+.prijava button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(10, 31, 143, 0.55);
+    filter: brightness(1.12);
+}
+
+.prijava button:active {
+    transform: translateY(0);
+}
+
+.prijava a {
+    display: inline-block;
+    align-self: center;
+    margin-top: 4px;
+    color: var(--bijela);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+}
+
+.prijava a:hover {
+    border-bottom-color: var(--bijela);
+}
+
+.prijava p {
+    min-height: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    text-shadow: 0 1px 6px rgba(255, 255, 255, 0.6), 0 0 2px rgba(255, 255, 255, 0.8);
+}
+
+@media (max-width: 480px) {
+    .prijava {
+        padding: 36px 24px 28px;
+        border-radius: 20px;
+    }
+
+    .prijava h1 {
+        font-size: 26px;
+    }
+}

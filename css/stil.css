@@ -1,3 +1,13 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+
+:root {
+    --plava: #1d3fd1;
+    --plava-tamna: #0a1f8f;
+    --bijela: #ffffff;
+    --staklo: rgba(15, 35, 140, 0.28);
+    --staklo-svijetlo: rgba(255, 255, 255, 0.18);
+    --rub: rgba(255, 255, 255, 0.4);
+}
 
 /* Osnovne postavke stranice */
 * {
@@ -6,19 +16,46 @@
 
 body {
     margin: 0;
-    font-family: Arial, sans-serif;
-    background-color: #f5f5f5;
+    min-height: 100vh;
+    font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+    color: var(--bijela);
+    background: #d9c9a8 url("pozadina.jpg") center / cover no-repeat fixed;
+}
+
+h1, h2, h3, h4 {
+    text-shadow: 0 2px 10px rgba(10, 31, 143, 0.5);
+}
+
+/* Staklena podloga zajednička svim karticama */
+header,
+.lijevi-meni,
+.popularni-kvizovi,
+.svi-kvizovi,
+.ljestvica-kartica,
+.napredak-kartica,
+.uvodna-slika,
+.pocetna-stranica .kartica {
+    background: var(--staklo);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid var(--rub);
+    border-radius: 20px;
+    box-shadow:
+        0 8px 32px rgba(10, 31, 143, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
 }
 
 /* Zaglavlje */
 header {
-    background-color: #e0e0e0;
+    margin: 20px 20px 30px;
     padding: 20px;
     text-align: center;
 }
 
 header h1 {
     margin: 0;
+    font-weight: 700;
+    letter-spacing: 0.5px;
 }
 
 /* Podjela stranice na tri stupca */
@@ -31,9 +68,8 @@ header h1 {
 
 /* Lijevi meni */
 .lijevi-meni {
-    background-color: white;
     padding: 15px;
-    border: 1px solid #ccc;
+    align-self: start;
 }
 
 .lijevi-meni nav {
@@ -44,8 +80,27 @@ header h1 {
 
 /* Gumbi */
 button {
-    padding: 10px;
+    padding: 10px 16px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--bijela);
+    background: linear-gradient(135deg, var(--plava) 0%, var(--plava-tamna) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
     cursor: pointer;
+    box-shadow: 0 6px 16px rgba(10, 31, 143, 0.45);
+    transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(10, 31, 143, 0.55);
+    filter: brightness(1.12);
+}
+
+button:active {
+    transform: translateY(0);
 }
 
 /* Sredisnji dio */
@@ -56,7 +111,44 @@ main {
 /* Trazilica */
 .trazilica input {
     width: 100%;
-    padding: 12px;
+    padding: 14px 18px;
+}
+
+/* Zajednički stil polja i padajućih izbornika */
+input,
+select {
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--bijela);
+    background: var(--staklo-svijetlo);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 12px;
+    outline: none;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: border-color 0.25s, background 0.25s, box-shadow 0.25s;
+}
+
+input::placeholder {
+    color: rgba(255, 255, 255, 0.75);
+}
+
+input:hover,
+select:hover {
+    background: rgba(255, 255, 255, 0.24);
+}
+
+input:focus,
+select:focus {
+    background: rgba(255, 255, 255, 0.28);
+    border-color: var(--bijela);
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.2);
+}
+
+/* Opcije u izborniku otvaraju se kao običan popis, pa trebaju tamni tekst */
+select option {
+    color: #1e293b;
+    background: #ffffff;
 }
 
 /* Filteri */
@@ -69,15 +161,14 @@ main {
 
 .filteri select {
     flex: 1;
-    padding: 10px;
+    padding: 12px;
+    cursor: pointer;
 }
 
 /* Popularni i ostali kvizovi */
 .popularni-kvizovi,
 .svi-kvizovi {
-    background-color: white;
-    border: 1px solid #ccc;
-    padding: 15px;
+    padding: 20px;
     margin-bottom: 20px;
 }
 
@@ -99,8 +190,6 @@ main {
 /* Ljestvica i napredak */
 .ljestvica-kartica,
 .napredak-kartica {
-    background-color: white;
-    border: 1px solid #ccc;
     padding: 15px;
 }
 
@@ -126,23 +215,37 @@ main {
 
 /* Gumb za prijavu */
 .gumb-prijava {
-    padding: 10px 20px;
+    padding: 10px 24px;
     text-decoration: none;
-    color: black;
-    border: 1px solid #ccc;
-    background-color: white;
+    font-weight: 600;
+    color: var(--bijela);
+    background: var(--staklo-svijetlo);
+    border: 1px solid var(--rub);
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: background 0.2s, transform 0.2s;
+}
+
+.gumb-prijava:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
 }
 
 /* Prostor za uvodnu sliku */
 .uvodna-slika {
     min-height: 300px;
-    background-color: #dddddd;
+    margin: 0 20px;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     text-align: center;
     padding: 20px;
+
+    background:
+    linear-gradient(rgba(10, 31, 143, 0.35), rgba(10, 31, 143, 0.35)),
+    url("pozadina1.jpg") center / cover no-repeat;
 }
 
 /* Raspored triju kartica */
@@ -155,11 +258,14 @@ main {
 
 /* Pojedinacna kartica */
 .pocetna-stranica .kartica {
-    background-color: white;
-    border: 1px solid #ccc;
     padding: 30px;
     min-height: 180px;
     text-align: center;
+    transition: transform 0.25s;
+}
+
+.pocetna-stranica .kartica:hover {
+    transform: translateY(-4px);
 }
 
 /* Prostor za gumb Zapocnimo */
@@ -172,8 +278,36 @@ main {
 .gumb-zapocnimo {
     display: inline-block;
     padding: 15px 40px;
-    background-color: #dddddd;
-    color: black;
-    border: 1px solid #ccc;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    color: var(--bijela);
+    background: linear-gradient(135deg, var(--plava) 0%, var(--plava-tamna) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
     text-decoration: none;
+    box-shadow: 0 8px 20px rgba(10, 31, 143, 0.45);
+    transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+}
+
+.gumb-zapocnimo:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(10, 31, 143, 0.55);
+    filter: brightness(1.12);
+}
+
+/* Mobitel i uži ekrani */
+@media (max-width: 900px) {
+    .raspored {
+        grid-template-columns: 1fr;
+    }
+
+    #hot-kvizovi,
+    #popis-kvizova,
+    .mogucnosti {
+        grid-template-columns: 1fr;
+    }
+
+    .mogucnosti {
+        padding: 20px;
+    }
 }
